@@ -1,0 +1,68 @@
+@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--preto:#14100d;--cafe:#221b16;--bege:#ece3d6;--linho:#f3ede4;--areia:#cfbfaa;--madeira:#9e6840;--sj:#17e0cf;--sj-esc:#0b6f66;--tinta:#2a211b;--suave:#5d4f44;--t:Gloock,Georgia,serif;--c:Figtree,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.65 var(--c);color:var(--tinta);background:var(--preto);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--sj);outline-offset:3px}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:10px 16px}
+
+.est{display:flex;gap:3px;color:#f0b64a;font-size:.86rem}
+
+/* fundos */
+.f-nogueira{background:var(--preto) url(../img/tex-nogueira.webp) center/1600px auto;color:var(--bege)}
+.f-carvalho{background:var(--bege) url(../img/tex-carvalho.webp) center/1600px auto}
+.f-linho{background:var(--linho) url(../img/tex-linho.webp) 0 0/600px}
+.f-ripado{color:var(--bege);background:repeating-linear-gradient(90deg,rgba(0,0,0,.62) 0 7px,rgba(255,225,190,.05) 7px 8px,transparent 8px 30px,rgba(0,0,0,.3) 30px 32px),var(--cafe) url(../img/tex-nogueira.webp) center/1600px auto}
+
+/* botões: frente de gaveta com puxador */
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:56px;padding:.85em 1.6em;font-weight:650;line-height:1.2;text-decoration:none;text-align:center;border:0;border-radius:3px;overflow:hidden;isolation:isolate;transition:color .35s,transform .35s var(--ease),box-shadow .35s}
+.b1{background:var(--sj);color:#06201d;box-shadow:0 14px 34px -16px rgba(23,224,207,.75);padding-right:2.5em}
+.b1::after{content:"";position:absolute;right:13px;top:30%;bottom:30%;width:4px;border-radius:4px;background:#06201d;transition:.35s var(--ease)}
+.b1:hover{transform:translateY(-3px);box-shadow:0 22px 40px -16px rgba(23,224,207,.9)}
+.b1:hover::after{top:16%;bottom:16%}
+.b2{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.b2::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/tex-madeira.webp) center/500px auto;transform:translateX(-101%);transition:transform .5s var(--ease)}
+.b2:hover{color:#fff;box-shadow:inset 0 0 0 1.5px var(--madeira)}
+.b2:hover::before{transform:none}
+
+/* botões redondos */
+.redondos{position:fixed;right:16px;bottom:16px;z-index:40;display:grid;gap:12px}
+.redondos a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.6);transition:transform .3s var(--ease),opacity .3s,visibility .3s}
+.redondos a:hover{transform:translateY(-3px)}
+.r-topo{background:var(--bege);color:var(--tinta);opacity:0;visibility:hidden;font-size:1.05rem!important}
+.rolou .r-topo{opacity:1;visibility:visible}
+.r-zap{background:#1fae54;color:#fff}
+
+/* rodapé */
+.rodape{text-align:center;padding:44px 84px 40px;font-size:.95rem;line-height:1.6;color:var(--areia);border-top:1px solid rgba(236,227,214,.12)}
+.rodape img{width:52px;margin:0 auto 14px}
+.rodape strong{display:block;font:400 1.35rem/1.2 var(--t);color:var(--bege);margin-bottom:8px}
+.rodape p{text-wrap:balance}
+.rodape nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;margin:8px 0 4px}
+.rodape nav a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;text-decoration:none;color:var(--bege)}
+.rodape nav a:hover{color:var(--sj)}
+
+/* entrada */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* abertura: duas folhas de muxarabi */
+.abre{position:fixed;inset:0;z-index:90;display:flex;pointer-events:none;animation:some 0s 2.1s forwards}
+.abre i{flex:1;background:url(../img/muxarabi.svg) center/54px;filter:drop-shadow(0 0 30px rgba(0,0,0,.7));animation:folha-e 1.05s .95s cubic-bezier(.7,0,.2,1) forwards}
+.abre i+i{animation-name:folha-d}
+.abre::before{content:"";position:absolute;inset:0;background:rgba(20,16,13,.86);animation:apaga .8s .95s forwards}
+.abre img{position:absolute;left:50%;top:50%;width:112px;translate:-50% -50%;background:var(--preto);padding:22px;box-sizing:content-box;animation:apaga .35s .8s forwards}
+@keyframes folha-e{to{transform:translateX(-102%)}}
+@keyframes folha-d{to{transform:translateX(102%)}}
+@keyframes apaga{to{opacity:0}}
+@keyframes some{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
